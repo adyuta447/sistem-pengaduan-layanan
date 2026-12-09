@@ -60,6 +60,14 @@ return [
             'permission' => 0640,
         ],
 
+        'security_alerts' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/security-alerts.log'),
+            'level' => 'warning',
+            'days' => 30,
+            'permission' => 0640,
+        ],
+
         'stack' => [
             'driver' => 'stack',
             'channels' => explode(',', (string) env('LOG_STACK', 'single')),

@@ -15,16 +15,28 @@ export interface ActivityLogTableProps {
 }
 
 const merah = 'bg-coral text-ink';
-// Kejadian keamanan (gagal, diblokir, ditolak) selalu coral agar menonjol saat audit.
+// Kejadian keamanan (gagal, diblokir, ditolak, ancaman) selalu coral agar menonjol saat audit.
 const warna: Record<string, string> = {
     login_gagal: merah,
     login_diblokir: merah,
+    login_akun_nonaktif: merah,
+    mfa_gagal: merah,
+    akun_nonaktif_akses: merah,
     pengaduan_ditolak: merah,
     akses_ditolak: merah,
+    ancaman_terdeteksi: merah,
+    mfa_dinonaktifkan: 'bg-sun text-ink',
+    mfa_direset_admin: 'bg-sun text-ink',
+    sesi_kedaluwarsa: 'bg-sun text-ink',
     penugasan: 'bg-brand text-white',
     tiket_diambil: 'bg-brand text-white',
     status_diubah: 'bg-sun text-ink',
     login: 'bg-mint text-ink',
+    login_mfa: 'bg-mint text-ink',
+    mfa_diaktifkan: 'bg-mint text-ink',
+    password_diubah: 'bg-mint text-ink',
+    peringatan_ditinjau: 'bg-brand text-white',
+    integritas_log_diperiksa: 'bg-mint text-ink',
 };
 
 export default function ActivityLogTable({ logs }: ActivityLogTableProps) {

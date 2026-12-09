@@ -1,15 +1,18 @@
 <?php
 
+use App\Http\Middleware\EnforceIdleTimeout;
 use App\Http\Middleware\EnsureRole;
+use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\InspectIncomingPayloads;
+use App\Http\Middleware\SecurityHeaders;
 use App\Models\ActivityLog;
 use Illuminate\Auth\Access\AuthorizationException;
-use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
-use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -18,7 +21,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(append: [SecurityHeaders::class, HandleInertiaRequests::class]);
+        $middleware->web(append: [
+            SecurityHeaders::class,
+            EnsureUserIsActive::class,
+            EnforceIdleTimeout::class,
+            InspectIncomingPayloads::class,
+            HandleInertiaRequests::class,
+        ]);
         $middleware->alias(['role' => EnsureRole::class]);
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo('/tiket');

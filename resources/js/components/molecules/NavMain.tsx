@@ -7,6 +7,7 @@ export interface NavItem {
     href: string;
     icon: LucideIcon;
     active: boolean;
+    badge?: number;
 }
 
 export interface NavMainProps {
@@ -25,7 +26,10 @@ export default function NavMain({ label, items }: NavMainProps) {
                             <SidebarMenuButton asChild isActive={item.active} tooltip={item.title} className="data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground">
                                 <Link href={item.href} aria-current={item.active ? 'page' : undefined}>
                                     <item.icon aria-hidden="true" />
-                                    <span>{item.title}</span>
+                                    <span className="flex-1 truncate">{item.title}</span>
+                                    {item.badge !== undefined && item.badge > 0 && (
+                                        <span className="rounded-3xl bg-coral px-2 py-0.5 text-xs font-extrabold text-ink tabular-nums">{item.badge}</span>
+                                    )}
                                 </Link>
                             </SidebarMenuButton>
                         </SidebarMenuItem>

@@ -14,8 +14,8 @@ class SecurityHeaders
         $nonce = Vite::useCspNonce();
         $response = $next($request);
 
-        // Saat `npm run dev` aset dilayani server Vite, jadi CSP ketat dilewati.
-        if (! Vite::isRunningHot()) {
+        // Saat `npm run dev` aset dilayani server Vite, jadi CSP ketat dilewati; di mode testing CSP tetap diuji.
+        if (app()->environment('testing') || ! Vite::isRunningHot()) {
             $response->headers->set('Content-Security-Policy', implode('; ', [
                 "default-src 'self'",
                 "script-src 'self' 'nonce-{$nonce}'",
@@ -31,7 +31,15 @@ class SecurityHeaders
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('X-Frame-Options', 'DENY');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
-        $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+        $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+        $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
+        $response->headers->set('Cross-Origin-Resource-Policy', 'same-origin');
+
+        // Cegah browser/proxy menyimpan cache halaman terautentikasi.
+        if ($request->user() !== null) {
+            $response->headers->set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+            $response->headers->set('Pragma', 'no-cache');
+        }
 
         return $response;
     }

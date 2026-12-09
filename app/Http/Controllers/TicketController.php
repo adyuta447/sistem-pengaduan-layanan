@@ -24,8 +24,13 @@ class TicketController extends Controller
         $tickets = Ticket::visibleTo($user)
             ->with(['category', 'pemohon', 'petugas'])
             ->when($filters['status'] ?? null, fn ($q, $s) => $q->where('status', $s))
-            ->when($filters['q'] ?? null, fn ($q, $s) => $q->where(fn ($w) => $w
-                ->where('nomor_tiket', 'like', "%{$s}%")->orWhere('judul', 'like', "%{$s}%")))
+            ->when($filters['q'] ?? null, function ($q, $s) {
+                $escaped = addcslashes($s, '%_\\');
+
+                return $q->where(fn ($w) => $w
+                    ->where('nomor_tiket', 'like', "%{$escaped}%")
+                    ->orWhere('judul', 'like', "%{$escaped}%"));
+            })
             ->latest()
             ->paginate(10)
             ->withQueryString()
@@ -178,6 +183,7 @@ class TicketController extends Controller
 
         $data = $request->validate(['isi' => ['required', 'string', 'max:2000']]);
         $ticket->comments()->create($data + ['user_id' => $request->user()->id]);
+        ActivityLog::catat('komentar_dibuat', "Komentar ditambahkan pada tiket {$ticket->nomor_tiket}");
 
         return back()->with('status', 'Balasan terkirim.');
     }
