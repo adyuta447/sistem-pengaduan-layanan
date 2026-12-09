@@ -12,6 +12,8 @@ export interface UserFormData {
     nim_nip: string;
     email: string;
     role: Role;
+    is_active: boolean;
+    mfa_enabled?: boolean;
 }
 
 export interface UserFormProps {
@@ -22,7 +24,7 @@ export interface UserFormProps {
 
 export default function UserForm({ user, roles }: UserFormProps) {
     const ubah = user !== null;
-    const form = useForm({ nama: user?.nama ?? '', nim_nip: user?.nim_nip ?? '', email: user?.email ?? '', role: user?.role ?? 'pemohon', password: '' });
+    const form = useForm({ nama: user?.nama ?? '', nim_nip: user?.nim_nip ?? '', email: user?.email ?? '', role: user?.role ?? 'pemohon', is_active: user?.is_active ?? true, password: '' });
 
     const simpan = (e: FormEvent) => {
         e.preventDefault();
@@ -57,6 +59,16 @@ export default function UserForm({ user, roles }: UserFormProps) {
                 </FormField>
             </div>
             {teks('email', 'Email', 'email', 255)}
+            <label className="flex cursor-pointer items-center gap-3 text-sm font-medium">
+                <input
+                    type="checkbox"
+                    checked={form.data.is_active}
+                    onChange={(e) => form.setData('is_active', e.target.checked)}
+                    className="size-4 accent-brand"
+                />
+                Akun aktif (dapat masuk ke sistem)
+            </label>
+            {form.errors.is_active && <p className="text-sm font-semibold text-destructive">{form.errors.is_active}</p>}
             <FormField id="password" label={ubah ? 'Password (kosongkan jika tidak diubah)' : 'Password'} hint="Minimal 8 karakter, berisi huruf dan angka." error={form.errors.password}>
                 <Input id="password" type="password" autoComplete="new-password" required={!ubah} value={form.data.password} onChange={(e) => form.setData('password', e.target.value)} className="h-11 px-5" />
             </FormField>

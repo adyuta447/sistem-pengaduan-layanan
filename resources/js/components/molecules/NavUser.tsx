@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { EllipsisVertical, House, LogOut } from 'lucide-react';
+import { EllipsisVertical, House, LogOut, ShieldCheck } from 'lucide-react';
 import RoleBadge from '@/components/atoms/RoleBadge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -43,6 +43,12 @@ export default function NavUser({ user }: NavUserProps) {
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />
                         <DropdownMenuGroup>
+                            <DropdownMenuItem asChild>
+                                <Link href="/keamanan-akun">
+                                    <ShieldCheck aria-hidden="true" />
+                                    Keamanan akun
+                                </Link>
+                            </DropdownMenuItem>
                             <DropdownMenuItem asChild>
                                 <Link href="/">
                                     <House aria-hidden="true" />

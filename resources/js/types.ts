@@ -5,10 +5,25 @@ export interface AuthUser {
     id: number;
     nama: string;
     role: Role;
+    mfa_enabled: boolean;
+}
+
+export interface SecurityAlertSummary {
+    id: number;
+    kode: string;
+    tingkat: 'rendah' | 'sedang' | 'tinggi' | 'kritis';
+    judul: string;
+    deskripsi: string;
+    ip_address: string | null;
+    created_at: string | null;
 }
 
 export interface SharedProps {
     auth: { user: AuthUser | null };
+    securityAlerts: {
+        unreadCount: number;
+        latest: SecurityAlertSummary | null;
+    } | null;
     flash: { status?: string | null };
     errors: Record<string, string>;
     [key: string]: unknown;

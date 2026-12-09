@@ -11,6 +11,7 @@ class ActivityLogController extends Controller
 {
     public function index(Request $request)
     {
+        $this->authorize('viewAny', ActivityLog::class);
         $aksi = $request->validate(['aksi' => ['nullable', 'string', 'max:50']])['aksi'] ?? null;
 
         return Inertia::render('Admin/Logs/Index', [

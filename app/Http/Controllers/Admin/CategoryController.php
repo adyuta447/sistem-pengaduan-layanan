@@ -13,6 +13,8 @@ class CategoryController extends Controller
 {
     public function index()
     {
+        $this->authorize('viewAny', Category::class);
+
         return Inertia::render('Admin/Categories/Index', [
             'categories' => Category::withCount('tickets')->orderBy('nama')->get(['id', 'nama']),
         ]);
@@ -20,6 +22,7 @@ class CategoryController extends Controller
 
     public function store(Request $request)
     {
+        $this->authorize('create', Category::class);
         $data = $request->validate(['nama' => ['required', 'string', 'max:100', 'unique:categories,nama']]);
         Category::create($data);
         ActivityLog::catat('kategori_dibuat', "Kategori {$data['nama']} dibuat");
@@ -29,6 +32,7 @@ class CategoryController extends Controller
 
     public function update(Request $request, Category $category)
     {
+        $this->authorize('update', $category);
         $data = $request->validate(['nama' => ['required', 'string', 'max:100', Rule::unique('categories')->ignore($category)]]);
         $lama = $category->nama;
         $category->update($data);
@@ -39,6 +43,7 @@ class CategoryController extends Controller
 
     public function destroy(Category $category)
     {
+        $this->authorize('delete', $category);
         if ($category->tickets()->exists()) {
             return back()->withErrors(['category' => 'Kategori masih dipakai tiket, jadi tidak bisa dihapus.']);
         }
