@@ -1,0 +1,346 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Token: lihat DESIGN.md. Semua warna solid, tanpa shadow, satu radius (rounded-3xl). */
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-paper: #eceef1;
+    --color-line: #d5d9df;
+    --color-ink: #0e0f12;
+    --color-brand: #2540ff;
+    --color-brand-dark: #1a2fcc;
+    --color-brand-deep: #1b33e0;
+    --color-sun: #ffc933;
+    --color-sun-deep: #f2b400;
+    --color-mint: #36c97d;
+    --color-mint-deep: #24b469;
+    --color-coral: #ff5a36;
+
+    --text-mega: clamp(3rem, 1rem + 10vw, 13rem);
+    --text-xl-fluid: clamp(2.5rem, 1.3rem + 4.6vw, 5.75rem);
+    --text-l-fluid: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
+    --text-l-fluid--line-height: 1.04;
+    --text-l-fluid--letter-spacing: -0.035em;
+
+    --ease-flood: cubic-bezier(0.7, 0, 0.2, 1);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Tanpa shadow di mana pun, termasuk komponen shadcn yang memakai shadow-xs/sm. */
+    --shadow-2xs: 0 0 #0000;
+    --shadow-xs: 0 0 #0000;
+    --shadow-sm: 0 0 #0000;
+    --shadow-md: 0 0 #0000;
+    --shadow-lg: 0 0 #0000;
+    --shadow-xl: 0 0 #0000;
+    --shadow-2xl: 0 0 #0000;
+    --inset-shadow-2xs: 0 0 #0000;
+    --inset-shadow-xs: 0 0 #0000;
+    --inset-shadow-sm: 0 0 #0000;
+    --drop-shadow-xs: 0 0 #0000;
+    --drop-shadow-sm: 0 0 #0000;
+    --drop-shadow-md: 0 0 #0000;
+    --drop-shadow-lg: 0 0 #0000;
+    --drop-shadow-xl: 0 0 #0000;
+    --drop-shadow-2xl: 0 0 #0000;
+}
+
+/* Token shadcn/ui, dipetakan ke palet solid proyek. Sidebar dashboard memakai bidang tinta (ink) penuh. */
+:root {
+    --radius: 1.5rem;
+    --background: #eceef1;
+    --foreground: #0e0f12;
+    --card: #ffffff;
+    --card-foreground: #0e0f12;
+    --popover: #ffffff;
+    --popover-foreground: #0e0f12;
+    --primary: #2540ff;
+    --primary-foreground: #ffffff;
+    --secondary: #0e0f12;
+    --secondary-foreground: #ffffff;
+    --muted: #eceef1;
+    --muted-foreground: #4b505b;
+    --accent: #eceef1;
+    --accent-foreground: #0e0f12;
+    --destructive: #c2300f;
+    --border: #d5d9df;
+    --input: #d5d9df;
+    --ring: #2540ff;
+    --sidebar: #0e0f12;
+    --sidebar-foreground: #ffffff;
+    --sidebar-primary: #2540ff;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #24262c;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #24262c;
+    --sidebar-ring: #2540ff;
+}
+
+@theme inline {
+    /* Satu aturan radius: semua ukuran radius shadcn jadi rounded-3xl. */
+    --radius-sm: var(--radius);
+    --radius-md: var(--radius);
+    --radius-lg: var(--radius);
+    --radius-xl: var(--radius);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Lebar sidebar shadcn ditaruh di CSS: atribut style inline dari SSR diblokir CSP (style-src tanpa 'unsafe-inline'). */
+[data-slot='sidebar-wrapper'] { --sidebar-width: 17rem; --sidebar-width-icon: 3rem; --header-height: 3.5rem; }
+[data-slot='sidebar'][data-mobile='true'] { --sidebar-width: 18rem; }
+
+@layer base {
+    /* Warna garis bawaan shadcn: tanpa ini border jatuh ke currentColor (hitam). */
+    *, ::before, ::after { border-color: var(--color-border); }
+    body {
+        @apply bg-paper font-sans text-ink antialiased;
+        overflow-x: clip;
+    }
+    ::selection {
+        @apply bg-brand text-white;
+    }
+    :focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 3px;
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-3xl border border-line bg-white;
+    }
+
+    /* Tombol: bidang warna membanjir naik dari bawah saat hover, fokus, dan tekan (motion verb "banjir"). */
+    .btn {
+        @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-3xl px-5 py-3 text-sm font-bold;
+        transition: color 0.35s var(--ease-out-expo);
+        --flood: var(--color-ink);
+        --flood-text: #fff;
+    }
+    .btn::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--flood);
+        clip-path: inset(100% 0 0 0);
+        transition: clip-path 0.5s var(--ease-out-expo);
+    }
+    @media (hover: hover) {
+        .btn:hover:not(:disabled) { color: var(--flood-text); }
+        .btn:hover:not(:disabled)::before { clip-path: inset(0); }
+    }
+    .btn:focus-visible { color: var(--flood-text); }
+    .btn:focus-visible::before,
+    .btn:active:not(:disabled)::before { clip-path: inset(0); }
+    .btn:active:not(:disabled) { color: var(--flood-text); }
+    .btn:disabled { @apply cursor-not-allowed opacity-50; }
+
+    .btn-primary { @apply bg-brand text-white; }
+    .btn-dark { @apply bg-ink text-white; --flood: var(--color-brand); }
+    .btn-sun { @apply bg-sun text-ink; }
+    .btn-ghost { @apply border border-line bg-white text-ink; }
+    .btn-danger { @apply bg-coral text-ink; }
+
+    .arrow { display: inline-block; transition: translate 0.4s var(--ease-out-expo); }
+    @media (hover: hover) { .btn:hover .arrow, a:hover > .arrow, a:hover .arrow { translate: 4px 0; } }
+    a:focus-visible .arrow { translate: 4px 0; }
+
+    /* Link nav: garis bawah tergambar; halaman aktif tetap bergaris. */
+    .draw {
+        background: linear-gradient(currentColor 0 0) left bottom / 0% 2px no-repeat;
+        transition: background-size 0.45s var(--ease-out-expo);
+        padding-bottom: 2px;
+    }
+    @media (hover: hover) { .draw:hover { background-size: 100% 2px; } }
+    .draw:focus-visible, .draw[aria-current='page'] { background-size: 100% 2px; }
+
+    .label { @apply mb-2 block text-sm font-semibold; }
+    .input {
+        @apply w-full rounded-3xl border border-line bg-white px-5 py-3 text-sm text-ink placeholder:text-muted-foreground;
+        @apply focus:border-brand focus:outline-2 focus:outline-brand/30;
+    }
+    .error { @apply mt-2 text-sm font-semibold text-[#c2300f]; }
+    .chip { @apply inline-flex items-center rounded-3xl px-3 py-1 text-xs font-bold; }
+
+    .skip-link {
+        @apply fixed top-4 left-4 z-[100] rounded-3xl bg-ink px-5 py-3 text-sm font-bold text-white;
+        translate: 0 -200%;
+    }
+    .skip-link:focus-visible { translate: 0 0; }
+
+    .display {
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.92;
+        text-wrap: balance;
+    }
+}
+
+/* ---------- Beranda ---------- */
+
+/* Disembunyikan sampai diungkap, hanya bila JS jalan dan gerak diizinkan. */
+.motion [data-split], .motion [data-reveal] { visibility: hidden; }
+.split-line { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+
+/* Intro hero tanpa JS: ada di HTML server sejak awal, jadi LCP tidak menunggu bundle. */
+.word { display: inline-block; overflow: clip; padding-bottom: 0.1em; margin-bottom: -0.1em; vertical-align: top; }
+.word > span { display: inline-block; }
+/* Koma dan titik di ukuran display punya celah kiri lebar; dirapatkan secara optis. */
+.punct { margin-left: -0.045em; }
+.visited .word > span, .visited .intro, .visited .intro--clip { animation: none !important; }
+.motion .word > span { animation: word-rise 0.9s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 40ms + 60ms); }
+/* Atribut style diblok CSP, jadi urutan kata diambil dari posisinya. */
+.word:nth-child(2) > span { --i: 1; }
+.word:nth-child(3) > span { --i: 2; }
+.word:nth-child(4) > span { --i: 3; }
+.word:nth-child(5) > span { --i: 4; }
+.word:nth-child(6) > span { --i: 5; }
+.word:nth-child(7) > span { --i: 6; }
+.word:nth-child(8) > span { --i: 7; }
+.word:nth-child(9) > span { --i: 8; }
+.word:nth-child(10) > span { --i: 9; }
+.word:nth-child(11) > span { --i: 10; }
+.word:nth-child(12) > span { --i: 11; }
+.motion .intro { animation: intro-rise 0.8s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+.motion .intro--clip { animation: intro-clip 1s var(--ease-flood) both; animation-delay: var(--d, 0ms); }
+@keyframes word-rise { from { translate: 0 105%; } }
+@keyframes intro-rise { from { opacity: 0; translate: 0 32px; } }
+/* Foto hero sudah terlihat sebagian sejak frame pertama, jadi LCP gambar tidak menunggu animasi selesai. */
+@keyframes intro-clip { from { clip-path: inset(22% 0 0 0 round 1.5rem); scale: 1.03; } }
+
+.ticket-no { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* Poster nomor tiket: ukuran mengikuti lebar kontainer agar 13 karakter selalu satu baris. */
+.poster { container-type: inline-size; }
+.poster__no { font-size: clamp(2.5rem, 12.4cqi, 15rem); }
+/* Ponsel: satu segmen per baris, label di samping angkanya. */
+@media (max-width: 639.98px) { .poster__no { font-size: 23cqi; } }
+
+/* Panggung status (signature). */
+.flow { --stage-top: 5.5rem; }
+.flow__stage {
+    position: sticky;
+    top: var(--stage-top);
+    height: calc(100svh - var(--stage-top) - 1.5rem);
+}
+.flow__layer { position: absolute; inset: 0; }
+.flow__layer + .flow__layer { clip-path: inset(100% 0 0 0); }
+.flow__word {
+    display: block;
+    height: 1em;
+    line-height: 1;
+    white-space: nowrap;
+}
+.flow__track, .pill__track { display: flex; flex-direction: column; will-change: transform; }
+.pill__track > span { height: 1.75rem; display: flex; align-items: center; justify-content: center; width: 100%; }
+.flow [data-show-from] { transition: opacity 0.5s var(--ease-out-expo), translate 0.6s var(--ease-out-expo), scale 0.6s var(--ease-out-expo); }
+.flow[data-state='0'] [data-show-from='1'],
+.flow[data-state='0'] [data-show-from='2'],
+.flow[data-state='1'] [data-show-from='2'] { opacity: 0; translate: 0 14px; }
+.flow[data-state='0'] .stamp,
+.flow[data-state='1'] .stamp { opacity: 0; scale: 1.35; }
+.flow[data-state='1'] [data-hide-from='1'],
+.flow[data-state='2'] [data-hide-from='1'] { display: none; }
+.flow__chapter { min-height: 60svh; }
+.flow [data-caption] { opacity: 0; translate: 0 12px; transition: opacity 0.4s var(--ease-out-expo), translate 0.5s var(--ease-out-expo); }
+.flow[data-state='0'] [data-caption='0'],
+.flow[data-state='1'] [data-caption='1'],
+.flow[data-state='2'] [data-caption='2'] { opacity: 1; translate: 0 0; }
+.flow[data-state='1'] .flow__captions { color: #fff; }
+.flow .waiting { transition: opacity 0.4s var(--ease-out-expo); }
+.flow:not([data-state='0']) .waiting { opacity: 0; }
+
+/* Ponsel: panggung memenuhi layar; teks bab tampil sebagai keterangan di dalamnya (lihat .flow__captions). */
+@media (max-width: 1023.98px) {
+    .flow { --stage-top: 0.75rem; }
+    .flow [data-tilt] > .ticket { scale: 0.8; transform-origin: top center; }
+    /* Bab asli tetap di DOM untuk pembaca layar dan sebagai panjang gulir, tapi tertutup panggung. */
+    .flow__chapter { min-height: 80svh; }
+    /* Tinggi panggung mengikuti isinya (tiket + keterangan), bukan seluruh layar. */
+    /* Panggung setinggi layar; tiket dan keterangannya dikelompokkan di tengah agar tidak ada pita kosong. */
+    .flow { --pad: max(5.5rem, calc((100svh - 34rem) / 2)); }
+}
+.flow__chapter[aria-current='step'] .flow__num { background: var(--color-ink); color: #fff; }
+.flow__num { transition: background-color 0.4s, color 0.4s; }
+
+.ticket {
+    /* Lekukan setengah lingkaran di kedua sisi, seperti slip yang bisa disobek. */
+    mask: radial-gradient(circle at 0 6rem, #0000 0.8rem, #000 0.85rem) left / 51% 100% no-repeat,
+          radial-gradient(circle at 100% 6rem, #0000 0.8rem, #000 0.85rem) right / 51% 100% no-repeat;
+}
+
+/* Daftar layanan: baris membanjir ink, pratinjau foto ikut kursor (desktop). */
+.index-row { position: relative; isolation: isolate; }
+.index-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 1.5rem;
+    background: var(--color-ink);
+    clip-path: inset(100% 0 0 0 round 1.5rem);
+    transition: clip-path 0.55s var(--ease-out-expo);
+}
+.index-row, .index-row .muted-text { transition: color 0.35s var(--ease-out-expo); }
+@media (hover: hover) {
+    .index-row:hover { color: #fff; }
+    .index-row:hover .muted-text { color: #c9ccd3; }
+    .index-row:hover::before { clip-path: inset(0 round 1.5rem); }
+}
+.index-row:focus-visible { color: #fff; }
+.index-row:focus-visible .muted-text { color: #c9ccd3; }
+.index-row:focus-visible::before { clip-path: inset(0 round 1.5rem); }
+.index-thumb { display: none; }
+@media (hover: none), (pointer: coarse) { .index-thumb { display: block; } }
+.preview {
+    position: fixed; left: 0; top: 0; z-index: 40;
+    width: min(14vw, 190px); aspect-ratio: 4 / 5;
+    pointer-events: none; opacity: 0; visibility: hidden;
+    /* Offset -100% -50% diatur lewat xPercent/yPercent GSAP; properti CSS translate akan diserap GSAP saat x berubah. */
+}
+/* Di layar sentuh pratinjau tidak dipakai; display none juga mencegah gambarnya diunduh. */
+@media (hover: none), (pointer: coarse) { .preview { display: none; } }
+
+/* Transisi antarhalaman (Inertia viewTransition): halaman baru membanjir naik dari bawah. */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: vt-flood 0.7s var(--ease-flood) both; }
+@keyframes vt-flood {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .btn:hover, .index-row:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+}

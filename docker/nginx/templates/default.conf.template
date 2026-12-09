@@ -1,0 +1,59 @@
+server_tokens off;
+
+log_format layanan '$remote_addr [$time_local] "$request" $status $body_bytes_sent '
+                   '"$http_referer" "$http_user_agent" rt=$request_time';
+
+# HTTP hanya untuk mengalihkan ke HTTPS (N04)
+server {
+    listen 80;
+    server_name _;
+    access_log /var/log/nginx/layanan_access.log layanan;
+    return 301 https://$host:${HTTPS_PORT}$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name _;
+
+    ssl_certificate     /etc/nginx/certs/server.crt;
+    ssl_certificate_key /etc/nginx/certs/server.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:SSL:10m;
+
+    # HTTP biasa yang nyasar ke port HTTPS (kode 497) dialihkan, bukan ditolak 400
+    error_page 497 =301 https://$host:${HTTPS_PORT}$request_uri;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    root /var/www/html/public;
+    index index.php;
+    charset utf-8;
+    client_max_body_size 1m;
+
+    access_log /var/log/nginx/layanan_access.log layanan;
+    error_log  /var/log/nginx/layanan_error.log warn;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location /build/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        access_log off;
+    }
+
+    location = /index.php {
+        fastcgi_pass app:9000;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/public/index.php;
+        include fastcgi_params;
+        fastcgi_hide_header X-Powered-By;
+    }
+
+    # Tolak file PHP lain dan file tersembunyi seperti .env
+    location ~ \.php$ { return 404; }
+    location ~ /\.(?!well-known) { deny all; }
+}
